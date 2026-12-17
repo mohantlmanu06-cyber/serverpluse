@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+monitoring.db
+monitoring.db-wal
+monitoring.db-shm
+.git/
+venv/
+.venv/

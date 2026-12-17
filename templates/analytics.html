@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Performance Analytics{% endblock %}
+{% block page_heading %}Performance Analytics{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="toolbar">
+    <div>
+      <div class="card-title">Historical &amp; Real-Time Telemetry Charts</div>
+      <div class="metric-sub">Data stored in SQLite and updated dynamically every refresh cycle.</div>
+    </div>
+    <div class="toolbar-group">
+      <label for="analytics-limit" class="metric-sub">Sample Window:</label>
+      <select id="analytics-limit" class="select">
+        <option value="30">Last 30 samples</option>
+        <option value="60" selected>Last 60 samples</option>
+        <option value="120">Last 120 samples</option>
+      </select>
+      <button id="analytics-refresh-btn" class="btn btn-secondary btn-sm" type="button">Reload History</button>
+    </div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">CPU Usage Over Time (%)</div>
+      <span id="analytics-cpu-latest" class="status-badge status-normal tabular-nums">--%</span>
+    </div>
+    <div class="chart-box">
+      <canvas id="analyticsCpuChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Memory Usage Over Time (%)</div>
+      <span id="analytics-ram-latest" class="status-badge status-normal tabular-nums">--%</span>
+    </div>
+    <div class="chart-box">
+      <canvas id="analyticsRamChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Disk Usage Breakdown &amp; Trend</div>
+      <span id="analytics-disk-latest" class="status-badge status-normal tabular-nums">--%</span>
+    </div>
+    <div class="chart-box">
+      <canvas id="analyticsDiskChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Network Activity (Upload / Download KB/s)</div>
+      <span id="analytics-net-latest" class="metric-sub mono tabular-nums">-- / --</span>
+    </div>
+    <div class="chart-box">
+      <canvas id="analyticsNetChart"></canvas>
+    </div>
+  </div>
+</section>
+{% endblock %}

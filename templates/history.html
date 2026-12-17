@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Monitoring History{% endblock %}
+{% block page_heading %}Monitoring History{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-history-tab="metrics" type="button">Metrics History</button>
+        <button class="tab-btn" data-history-tab="alerts" type="button">Alert History</button>
+      </div>
+      <input type="date" id="history-date-filter" class="input" aria-label="Filter by date" />
+      <button id="history-reset-btn" class="btn btn-secondary btn-sm" type="button">All Dates</button>
+    </div>
+
+    <div class="toolbar-group">
+      <button id="history-refresh-btn" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+      <button id="history-clear-btn" class="btn btn-danger btn-sm" type="button">Clear History</button>
+    </div>
+  </div>
+</section>
+
+<section id="history-banner" class="banner hidden"></section>
+
+<!-- Metrics History Table -->
+<section id="history-metrics-panel" class="card">
+  <div class="card-header">
+    <div class="card-title">Recorded System Metrics (SQLite)</div>
+    <span id="history-metrics-count" class="metric-sub tabular-nums">0 records</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>CPU (%)</th>
+          <th>RAM (%)</th>
+          <th>RAM Used / Total</th>
+          <th>Disk (%)</th>
+          <th>Disk Used / Total</th>
+          <th>Net Up / Down (KB/s)</th>
+        </tr>
+      </thead>
+      <tbody id="history-metrics-body">
+        <tr><td colspan="7" class="empty-state">Loading monitoring history...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Alert History Table -->
+<section id="history-alerts-panel" class="card" style="display: none;">
+  <div class="card-header">
+    <div class="card-title">Recorded Alert History</div>
+    <span id="history-alerts-count" class="metric-sub tabular-nums">0 alerts</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Severity</th>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody id="history-alerts-body">
+        <tr><td colspan="4" class="empty-state">Loading alert history...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Confirmation Modal -->
+<div id="clear-history-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title">
+  <div class="modal-card">
+    <div id="clear-modal-title" class="modal-title">Clear Monitoring History</div>
+    <div class="modal-body">
+      Choose which stored records to permanently remove from SQLite. This action cannot be undone.
+      <div style="margin-top: 12px;">
+        <label for="clear-scope-select" class="form-label" style="display:block; margin-bottom:6px;">Data to Clear</label>
+        <select id="clear-scope-select" class="select" style="width: 100%;">
+          <option value="all">All Metrics &amp; Alert History</option>
+          <option value="metrics">Metrics History Only</option>
+          <option value="alerts">Alert History Only</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button id="cancel-clear-btn" class="btn btn-secondary" type="button">Cancel</button>
+      <button id="confirm-clear-btn" class="btn btn-danger" type="button">Confirm Clear</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

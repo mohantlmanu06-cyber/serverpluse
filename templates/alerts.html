@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}Alerts &amp; Notifications{% endblock %}
+{% block page_heading %}Alerts &amp; Notifications{% endblock %}
+
+{% block content %}
+<section class="grid-3">
+  <div class="card">
+    <div class="card-label">Critical Alerts</div>
+    <div id="alerts-count-critical" class="metric-value-lg tabular-nums" style="color: var(--status-red); margin-top: 8px;">0</div>
+    <div class="metric-sub">Requires immediate attention</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Warning Alerts</div>
+    <div id="alerts-count-warning" class="metric-value-lg tabular-nums" style="color: var(--status-yellow); margin-top: 8px;">0</div>
+    <div class="metric-sub">Approaching capacity limits</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Normal / Recovery Events</div>
+    <div id="alerts-count-normal" class="metric-value-lg tabular-nums" style="color: var(--status-green); margin-top: 8px;">0</div>
+    <div class="metric-sub">Healthy or recovered states</div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <label for="alerts-severity-filter" class="metric-sub">Severity:</label>
+      <select id="alerts-severity-filter" class="select">
+        <option value="all">All Severities</option>
+        <option value="Critical">Critical</option>
+        <option value="Warning">Warning</option>
+        <option value="Normal">Normal</option>
+      </select>
+
+      <label for="alerts-date-filter" class="metric-sub">Date:</label>
+      <input type="date" id="alerts-date-filter" class="input" />
+      <button id="alerts-reset-filter" class="btn btn-secondary btn-sm" type="button">Reset</button>
+    </div>
+
+    <div class="toolbar-group">
+      <button id="alerts-ack-all-btn" class="btn btn-primary btn-sm" type="button">Acknowledge All Active</button>
+    </div>
+  </div>
+</section>
+
+<section id="alerts-feedback-banner" class="banner hidden"></section>
+
+<!-- Email & Pop-Up Notification Config Card -->
+<section class="card">
+  <div class="card-header">
+    <div>
+      <div class="card-title">Email &amp; Pop-Up Alert Notifications</div>
+      <div class="metric-sub">Enter your email address to receive alerts whenever CPU, RAM, or Disk crosses your configured threshold.</div>
+    </div>
+    <div class="toolbar-group">
+      <button id="enable-desktop-notif-btn" class="btn btn-secondary btn-sm" type="button">Enable Browser Pop-Ups</button>
+      <button id="test-popup-alert-btn" class="btn btn-secondary btn-sm" type="button">Test Pop-Up Alert</button>
+    </div>
+  </div>
+
+  <form id="alerts-email-form">
+    <div class="form-grid">
+      <div class="form-field">
+        <label class="form-label" for="alerts_email_to">Destination Email Address</label>
+        <input type="email" id="alerts_email_to" class="input" placeholder="you@example.com" />
+        <span class="form-hint">Threshold breach notifications will be sent to this email.</span>
+      </div>
+
+      <div class="form-field" style="justify-content: center;">
+        <label class="toggle-row" for="alerts_email_enabled">
+          <span>
+            <strong style="display:block; font-size:13px;">Send Email on Threshold Breach</strong>
+            <span class="form-hint">Automatically emails on Warning or Critical alerts</span>
+          </span>
+          <input type="checkbox" id="alerts_email_enabled" />
+        </label>
+      </div>
+
+      <div class="form-field" style="justify-content: center;">
+        <label class="toggle-row" for="alerts_popup_enabled">
+          <span>
+            <strong style="display:block; font-size:13px;">In-App Alert Pop-Ups</strong>
+            <span class="form-hint">Show live pop-up cards inside the dashboard</span>
+          </span>
+          <input type="checkbox" id="alerts_popup_enabled" checked />
+        </label>
+      </div>
+
+      <div class="form-field" style="justify-content: center;">
+        <label class="toggle-row" for="alerts_desktop_enabled">
+          <span>
+            <strong style="display:block; font-size:13px;">Windows OS Pop-Ups (System-Wide)</strong>
+            <span class="form-hint">Pop up on Windows even while gaming or in other apps</span>
+          </span>
+          <input type="checkbox" id="alerts_desktop_enabled" checked />
+        </label>
+      </div>
+    </div>
+
+    <details class="smtp-details">
+      <summary>SMTP Mail Server Settings (Required for Live Email Delivery)</summary>
+      <p class="form-hint" style="margin: 8px 0 12px;">
+        For Gmail, use <code>smtp.gmail.com</code> port <code>587</code> with your sender Gmail and a 16-character Google App Password. For local testing without internet, use e.g. <code>localhost</code> port <code>1025</code>.
+      </p>
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label" for="alerts_smtp_host">SMTP Host</label>
+          <input type="text" id="alerts_smtp_host" class="input" placeholder="smtp.gmail.com" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="alerts_smtp_port">SMTP Port</label>
+          <input type="number" id="alerts_smtp_port" class="input" min="1" max="65535" placeholder="587" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="alerts_smtp_username">Sender Email / Username</label>
+          <input type="text" id="alerts_smtp_username" class="input" placeholder="sender@gmail.com" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="alerts_smtp_password">SMTP Password / App Password</label>
+          <input type="password" id="alerts_smtp_password" class="input" placeholder="Leave blank to keep existing" autocomplete="new-password" />
+          <span id="alerts_smtp_password_status" class="form-hint"></span>
+        </div>
+      </div>
+    </details>
+
+    <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <button type="submit" class="btn btn-primary btn-sm">Save Notification Email</button>
+      <button type="button" id="send-test-email-btn" class="btn btn-secondary btn-sm">Send Test Email</button>
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div class="card-title">Alert Log</div>
+    <span id="alerts-threshold-summary" class="metric-sub">Loading thresholds...</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Severity</th>
+          <th>Alert Title</th>
+          <th>Description</th>
+          <th>Metric</th>
+          <th>Timestamp</th>
+          <th>State</th>
+        </tr>
+      </thead>
+      <tbody id="alerts-table-body">
+        <tr><td colspan="6" class="empty-state">Loading alerts...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div class="card-title">Email Delivery History</div>
+    <span class="metric-sub">Recent email notification attempts</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Status</th>
+          <th>Recipient</th>
+          <th>Details</th>
+          <th>Subject</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody id="email-logs-body">
+        <tr><td colspan="5" class="empty-state">No email delivery attempts recorded yet.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

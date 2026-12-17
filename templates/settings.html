@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block page_heading %}Monitoring Settings{% endblock %}
+
+{% block content %}
+<section id="settings-banner" class="banner hidden"></section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <div class="card-title">Alert Thresholds &amp; Polling Configuration</div>
+      <div class="metric-sub">Changes are persisted to SQLite and applied immediately to live monitoring.</div>
+    </div>
+  </div>
+
+  <form id="settings-form" style="margin-top: 10px;">
+    <div class="form-grid">
+      <div class="form-field">
+        <label class="form-label" for="cpu_warning_threshold">CPU Warning Threshold (%)</label>
+        <input type="number" step="1" min="1" max="99" id="cpu_warning_threshold" name="cpu_warning_threshold" class="input" required />
+        <span class="form-hint">Default: 80%. Triggers a Warning alert when CPU exceeds this value.</span>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="cpu_critical_threshold">CPU Critical Threshold (%)</label>
+        <input type="number" step="1" min="2" max="100" id="cpu_critical_threshold" name="cpu_critical_threshold" class="input" required />
+        <span class="form-hint">Default: 90%. Must be greater than CPU Warning threshold.</span>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="ram_warning_threshold">RAM Warning Threshold (%)</label>
+        <input type="number" step="1" min="1" max="100" id="ram_warning_threshold" name="ram_warning_threshold" class="input" required />
+        <span class="form-hint">Default: 85%. Triggers a Warning alert when memory exceeds this value.</span>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="disk_warning_threshold">Disk Warning / Critical Threshold (%)</label>
+        <input type="number" step="1" min="1" max="100" id="disk_warning_threshold" name="disk_warning_threshold" class="input" required />
+        <span class="form-hint">Default: 90%. Triggers an alert when primary disk usage exceeds this limit.</span>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="refresh_interval">Monitoring Refresh Interval (seconds)</label>
+        <input type="number" step="1" min="1" max="60" id="refresh_interval" name="refresh_interval" class="input" required />
+        <span class="form-hint">Default: 2s. Controls both UI polling and SQLite background collection.</span>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <div class="card-header" style="margin-bottom: 12px;">
+      <div>
+        <div class="card-title">Pop-Up &amp; Email Alert Notifications</div>
+        <div class="metric-sub">Configure where alert emails are sent and toggle live browser pop-ups.</div>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label class="form-label" for="alert_email_to">Alert Recipient Email</label>
+        <input type="email" id="alert_email_to" name="alert_email_to" class="input" placeholder="you@example.com" />
+        <span class="form-hint">Threshold breach notifications are sent to this address.</span>
+      </div>
+
+      <div class="form-field" style="justify-content: center;">
+        <label class="toggle-row" for="alert_email_enabled">
+          <span>
+            <strong style="display:block; font-size:13px;">Enable Email Alerts</strong>
+            <span class="form-hint">Send email when thresholds cross</span>
+          </span>
+          <input type="checkbox" id="alert_email_enabled" name="alert_email_enabled" />
+        </label>
+      </div>
+
+      <div class="form-field" style="justify-content: center;">
+        <label class="toggle-row" for="popup_alerts_enabled">
+          <span>
+            <strong style="display:block; font-size:13px;">Enable Live Alert Pop-Ups</strong>
+            <span class="form-hint">Show toast pop-up inside dashboard</span>
+          </span>
+          <input type="checkbox" id="popup_alerts_enabled" name="popup_alerts_enabled" checked />
+        </label>
+      </div>
+
+      <div class="form-field" style="justify-content: center;">
+        <label class="toggle-row" for="desktop_alerts_enabled">
+          <span>
+            <strong style="display:block; font-size:13px;">Windows OS Pop-Ups (System-Wide)</strong>
+            <span class="form-hint">Show Windows notification even outside browser</span>
+          </span>
+          <input type="checkbox" id="desktop_alerts_enabled" name="desktop_alerts_enabled" checked />
+        </label>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="smtp_host">SMTP Host</label>
+        <input type="text" id="smtp_host" name="smtp_host" class="input" placeholder="smtp.gmail.com" />
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="smtp_port">SMTP Port</label>
+        <input type="number" min="1" max="65535" id="smtp_port" name="smtp_port" class="input" placeholder="587" />
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="smtp_username">SMTP Sender Email</label>
+        <input type="text" id="smtp_username" name="smtp_username" class="input" placeholder="sender@gmail.com" />
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="smtp_password">SMTP Password / App Password</label>
+        <input type="password" id="smtp_password" name="smtp_password" class="input" placeholder="Leave blank to keep existing" autocomplete="new-password" />
+        <span id="settings_smtp_password_status" class="form-hint"></span>
+      </div>
+    </div>
+
+    <div style="margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <button type="submit" class="btn btn-primary">Save Settings</button>
+      <button type="button" id="reset-defaults-btn" class="btn btn-secondary">Restore Defaults</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

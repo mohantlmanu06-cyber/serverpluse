@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Server Health{% endblock %}
+{% block page_heading %}Server Health &amp; Host Specifications{% endblock %}
+
+{% block content %}
+<section id="health-env-banner" class="banner info hidden"></section>
+
+<section class="grid-3">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-label">Host Identity</div>
+      <span id="health-status-badge" class="status-badge status-running"><span class="dot"></span> Running</span>
+    </div>
+    <div id="health-hostname" class="metric-value-lg" style="font-size: 24px;">--</div>
+    <div class="stat-list">
+      <div class="stat-item">
+        <span class="stat-item-label">Operating System</span>
+        <span id="health-os" class="stat-item-val">--</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-item-label">Architecture</span>
+        <span id="health-arch" class="stat-item-val">--</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-label">Compute &amp; Runtime</div>
+    </div>
+    <div id="health-cpu-cores" class="metric-value-lg tabular-nums" style="font-size: 24px;">-- Cores</div>
+    <div class="stat-list">
+      <div class="stat-item">
+        <span class="stat-item-label">Python Version</span>
+        <span id="health-python" class="stat-item-val mono">--</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-item-label">CPU Clock</span>
+        <span id="health-cpu-freq" class="stat-item-val tabular-nums">--</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-label">Memory &amp; Uptime</div>
+    </div>
+    <div id="health-total-ram" class="metric-value-lg tabular-nums" style="font-size: 24px;">-- GB RAM</div>
+    <div class="stat-list">
+      <div class="stat-item">
+        <span class="stat-item-label">System Uptime</span>
+        <span id="health-uptime" class="stat-item-val tabular-nums">--</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-item-label">Last Boot Time</span>
+        <span id="health-boot-time" class="stat-item-val mono tabular-nums">--</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div class="card-title">Disk Partitions &amp; Storage Health</div>
+    <button id="refresh-health-btn" class="btn btn-secondary btn-sm" type="button">Refresh Host Info</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Device</th>
+          <th>Mount Point</th>
+          <th>Filesystem</th>
+          <th>Total</th>
+          <th>Used</th>
+          <th>Free</th>
+          <th>Usage</th>
+        </tr>
+      </thead>
+      <tbody id="health-disks-body">
+        <tr><td colspan="7" class="empty-state">Loading disk partitions...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
